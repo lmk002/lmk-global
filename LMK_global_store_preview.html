@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMK — Your World, One Store</title>
+<meta name="description" content="Discover fashion, technology, home, beauty and automotive essentials at LMK.">
+<style>
+:root{--ink:#111;--gold:#c7a45a;--cream:#f6f3ec;--muted:#777}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+header{background:#090909;color:#fff;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:30px;font-weight:900;letter-spacing:5px;color:var(--gold)}nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#eee;text-decoration:none;font-size:13px}
+.cart{border:1px solid var(--gold);padding:10px 15px;color:var(--gold);background:transparent;cursor:pointer}
+.hero{background:linear-gradient(110deg,#090909 0%,#24211b 65%,#4a3b22 100%);color:white;padding:78px 8%;min-height:370px;display:flex;align-items:center}
+.hero div{max-width:620px}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:18px 0}.hero p{color:#ddd;line-height:1.6;max-width:480px}
+.cta{display:inline-block;background:var(--gold);color:#111;text-decoration:none;padding:14px 23px;font-weight:bold;margin-top:12px}
+main{padding:48px 6%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
+h2{font-size:28px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:25px 0 44px}
+.cat{background:var(--cream);padding:22px 12px;text-align:center;border:1px solid #e8e2d5;font-weight:bold}
+.cat span{display:block;font-size:25px;margin-bottom:10px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{padding:12px;border:1px solid #ddd;background:#fff;font-size:14px}
+input{flex:1;min-width:190px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{border:1px solid #e8e8e8;background:#fff}
+.photo{height:170px;background:linear-gradient(135deg,#eee8dc,#d6c6a5);display:grid;place-items:center;font-size:42px}
+.info{padding:15px}.tag{font-size:10px;letter-spacing:1.5px;color:#98783c;font-weight:bold}.info h3{font-size:16px;margin:8px 0}.price{font-weight:bold;font-size:18px}
+.add{width:100%;margin-top:12px;padding:11px;background:#111;color:#fff;border:0;cursor:pointer}.add:hover{background:#8c713d}
+.note{background:var(--cream);padding:18px;margin-top:40px;line-height:1.6;color:#514a3e}
+footer{background:#090909;color:#aaa;padding:30px 6%;font-size:13px;line-height:1.7}footer strong{color:var(--gold)}
+#cartPanel{display:none;position:fixed;right:15px;top:80px;background:#fff;border:1px solid #ccc;box-shadow:0 8px 30px #0002;padding:20px;width:min(340px,calc(100% - 30px));z-index:5}
+#cartPanel button{padding:8px 12px;cursor:pointer}
+@media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}nav{display:none}}
+@media(max-width:480px){.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr 1fr}.photo{height:125px}.info{padding:11px}.hero{padding:55px 7%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">LMK</div>
+ <nav><a href="#categories">CATEGORIES</a><a href="#shop">SHOP</a><a href="#about">ABOUT LMK</a></nav>
+ <button class="cart" onclick="toggleCart()">CART (<span id="count">0</span>)</button>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">DISCOVER MORE. LIVE BETTER.</div>
+ <h1>YOUR WORLD,<br>ONE STORE.</h1>
+ <p>Explore a world of products across technology, fashion, home, beauty and automotive — all in one place.</p>
+ <a class="cta" href="#shop">EXPLORE THE COLLECTION</a></div>
+</section>
+<main>
+ <section id="categories"><h2>Explore categories</h2><p class="sub">A world of choices, gathered in one destination.</p>
+ <div class="categories">
+  <div class="cat"><span>⌚</span>Technology</div><div class="cat"><span>✦</span>Fashion</div>
+  <div class="cat"><span>⌂</span>Home & Living</div><div class="cat"><span>✿</span>Beauty</div>
+  <div class="cat"><span>◈</span>Automotive</div>
+ </div></section>
+ <section id="shop"><div class="section-head"><div><h2>Featured selection</h2><p class="sub">Demo products — sample prices, not live offers.</p></div></div>
+ <div class="tools"><input id="search" placeholder="Search products..." oninput="render()">
+ <select id="filter" onchange="render()"><option value="All">All categories</option><option>Technology</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Automotive</option></select></div>
+ <div class="products" id="products"></div></section>
+ <section id="about" class="note"><strong>LMK — built for a global audience.</strong><br>This is an early website prototype. Product listings are examples only. Checkout, supplier connections, shipping estimates, customer accounts and order tracking are not active yet.</section>
+</main>
+<footer><strong>LMK</strong><br>Your World, One Store.<br>Global ambition. One destination.<br><br>© 2026 LMK. Prototype preview.</footer>
+<div id="cartPanel"><strong>Your basket</strong><p id="cartItems">Your basket is empty.</p><button onclick="toggleCart()">Close</button></div>
+<script>
+const items=[
+ {n:"Wireless headphones",c:"Technology",p:39.90,e:"♫"},
+ {n:"Smart watch",c:"Technology",p:54.90,e:"⌚"},
+ {n:"Everyday jacket",c:"Fashion",p:49.90,e:"✦"},
+ {n:"Minimal shoulder bag",c:"Fashion",p:34.90,e:"▱"},
+ {n:"Modern table lamp",c:"Home",p:29.90,e:"♧"},
+ {n:"Ceramic home set",c:"Home",p:24.90,e:"◯"},
+ {n:"Daily skincare kit",c:"Beauty",p:22.90,e:"✿"},
+ {n:"Car interior organiser",c:"Automotive",p:18.90,e:"◈"}
+];
+let basket=[];
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(), f=document.getElementById('filter').value;
+ const shown=items.filter(x=>(f==="All"||x.c===f)&&x.n.toLowerCase().includes(q));
+ document.getElementById('products').innerHTML=shown.map(x=>`<article class="product"><div class="photo">${x.e}</div><div class="info"><div class="tag">${x.c.toUpperCase()}</div><h3>${x.n}</h3><div class="price">€${x.p.toFixed(2)}</div><button class="add" onclick="add('${x.n}')">ADD TO BASKET</button></div></article>`).join('')||'<p>No matching products.</p>';
+}
+function add(n){basket.push(n);document.getElementById('count').textContent=basket.length;document.getElementById('cartItems').textContent=basket.join(', ');}
+function toggleCart(){const p=document.getElementById('cartPanel');p.style.display=p.style.display==='block'?'none':'block';}
+render();
+</script>
+</body></html>
